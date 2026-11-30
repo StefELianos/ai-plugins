@@ -4,7 +4,7 @@ Ask questions and analyze apps, keywords, competitors, and markets using AppTwea
 
 ## Who it's for
 
-This plugin is for people who want to **use AppTweak data through an AI assistant**: marketers, ASO specialists, analysts, and product and growth teams. You don't need technical skills. Typical requests:
+This plugin is for people who want to **use AppTweak data through an AI assistant**: marketers, ASO specialists, indie developers, analysts, and product and growth teams. You don't need technical skills. Typical requests:
 - investigate an app;
 - compare competitors;
 - research keywords;

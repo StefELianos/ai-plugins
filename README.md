@@ -1,13 +1,28 @@
-# AppTweak AI Plugins
+# AppTweak MCP Server & AI Plugins
 
-The official [AppTweak](https://www.apptweak.com) plugin marketplace for AI assistants and coding agents. Each plugin bundles **Agent Skills** with a connection to a **hosted AppTweak MCP server**, and installs from this one repository into ChatGPT/Codex, Claude Code, Cursor, and GitHub Copilot.
+The official [AppTweak](https://www.apptweak.com/en/mcp) MCP server and AI plugins for App Store Optimization (ASO). Bring live App Store and Google Play data (keyword rankings, metadata, competitors, reviews and Apple Ads insights) into Claude, ChatGPT, Cursor, Codex and GitHub Copilot. Each plugin bundles **Agent Skills** with a connection to a **hosted AppTweak MCP server**, and installs from this one repository.
+
+## Connect the AppTweak MCP
+
+- **Server URL:** `https://app.apptweak.com/mcp` (Streamable HTTP, OAuth sign-in with your AppTweak account, no API key)
+- **Works with:** Claude, ChatGPT, Gemini CLI, Cursor, Codex and any client that supports remote MCP servers
+- **Plans:** included in every AppTweak ASO Intelligence plan. More at https://www.apptweak.com/en/mcp
+
+Building on the AppTweak API instead? Use the AppTweak API MCP: `https://app.apptweak.com/api/mcp`.
+
+## What you can ask
+
+- Which of my tracked keywords are close to the top 5, and what metadata changes would help?
+- What did my competitors change in their store listings this week?
+- Give me a weekly summary of keyword ranking movements across my apps and markets.
+- How is Apple Ads share of voice moving on my top keywords?
 
 ## Available plugins
 
 | Plugin | Use it to | Best for |
 |---|---|---|
-| **AppTweak**<br>`apptweak` | Ask questions and analyze apps, keywords, competitors, and markets using AppTweak data. | Marketers, ASO specialists, analysts: interactive research and analysis in conversation. |
-| **AppTweak API**<br>`apptweak-api` | Explore the AppTweak API documentation and execute API requests from your coding agent. | Developers: building integrations, scripts, and automations on the AppTweak API. |
+| **AppTweak**<br>`apptweak` | Ask questions and analyze apps, keywords, competitors, and markets using AppTweak data. | Marketers, ASO managers, indie developers and analysts: interactive research and analysis in conversation. |
+| **AppTweak API**<br>`apptweak-api` | Explore the AppTweak API documentation and execute API requests from your coding agent. | Developers building on the AppTweak API: integrations, scripts, and automations. |
 
 **Which one should I install?** If you want *answers* from AppTweak data, install **AppTweak**. If you want to *build software* that uses the AppTweak API, install **AppTweak API**. You can install both; each plugin knows about the other and will point you to it when it's the better fit.
 
@@ -84,21 +99,65 @@ Cursor team marketplaces are managed from the dashboard and require a Teams or E
 2. Choose **Import from Repo** and select `https://github.com/apptweak/ai-plugins`.
 3. Team members can then install **AppTweak** and/or **AppTweak API** from the marketplace panel.
 
-## Authentication
+### Other MCP clients (Cline, Windsurf and more)
 
-Both plugins connect to hosted AppTweak MCP servers:
+Any client that supports remote MCP servers can connect to the AppTweak MCP directly. Add this to the client's MCP settings file, then sign in with your AppTweak account when the client asks:
 
-| MCP server | Endpoint |
-|---|---|
-| AppTweak MCP (`apptweak-mcp`) | `https://app.apptweak.com/mcp` |
-| AppTweak API MCP (`apptweak-api-mcp`) | `https://app.apptweak.com/api/mcp` |
+```json
+{
+  "mcpServers": {
+    "apptweak": {
+      "url": "https://app.apptweak.com/mcp"
+    }
+  }
+}
+```
 
-You sign in with your AppTweak account through your client's standard MCP authentication flow, usually the first time a tool is used. This repository contains no API keys, tokens, or other credentials, and none are needed to install.
+Some clients name the fields differently: Cline also needs `"type": "streamableHttp"`, and Windsurf uses `"serverUrl"` instead of `"url"`.
 
-## Usage model
+## FAQ
 
-- **AppTweak plugin:** usage is tied to the individual AppTweak user and isn't shared across your company. Your available usage depends on your AppTweak subscription, and the allowance resets every 24 hours.
-- **AppTweak API:** documentation search, reading, and navigation tools are free. Executing an API request consumes your company's normal AppTweak API credits for that request. API credits are shared company-wide and reset monthly.
+### Do I need to host the MCP server myself?
+
+No. AppTweak hosts both servers: the AppTweak MCP (`apptweak-mcp`) at `https://app.apptweak.com/mcp` and the AppTweak API MCP (`apptweak-api-mcp`) at `https://app.apptweak.com/api/mcp`. This repository holds only the plugin manifests and Agent Skills, so there is nothing to deploy or keep running.
+
+### Do I need an API key or a token to install?
+
+No. Installing needs no credentials, and this repository stores none. The first time a tool runs, your client opens an AppTweak sign-in (OAuth) and keeps the session for you.
+
+### Can I connect without installing a plugin?
+
+Yes. Any client that supports remote MCP servers can use `https://app.apptweak.com/mcp` directly (see [Other MCP clients](#other-mcp-clients-cline-windsurf-and-more)). The plugins add Agent Skills on top, which guide the assistant to the right AppTweak tools.
+
+### Does this App Store MCP cover Google Play too?
+
+Yes. The same connection returns App Store and Google Play data for iOS and Android apps, including the apps, keywords and competitors you track in AppTweak.
+
+### Which AppTweak plan do I need?
+
+The AppTweak plugin works with any ASO Intelligence plan, with no separate API plan. The AppTweak API plugin runs requests on [AppTweak API](https://www.apptweak.com/en/app-store-api) credits. Compare plans on the [pricing page](https://www.apptweak.com/en/pricing).
+
+### How much can I use it?
+
+The AppTweak plugin is metered per person: each user has a daily allowance that depends on your AppTweak subscription and refreshes every 24 hours, so teammates never drain a shared pool. In the AppTweak API plugin, searching and reading the docs is free; each API request uses your company's API credits, which are shared company-wide and reset monthly.
+
+### Can I use it in ChatGPT on the web or on my phone?
+
+Not yet. OpenAI offers plugins that include an MCP server in the ChatGPT desktop app only. Web and mobile need a separate ChatGPT app listing, which is a later step.
+
+### Can the assistant change my app or my store listing?
+
+No. The assistant works through your AppTweak account, within what your account and plan allow. It cannot edit your app or its App Store or Google Play listing.
+
+### Can I fork the plugins or edit the skills?
+
+Yes. Everything here is under the [Apache License 2.0](LICENSE), so you can adapt the skills to your team's workflows. The license does not cover the AppTweak name or logos.
+
+### Where do I get help?
+
+For install problems, open an issue in this repository. For questions about your account, plan or data, see the [AppTweak Help Center](https://help.apptweak.com/en/).
+
+More about the AppTweak MCP: https://www.apptweak.com/en/mcp
 
 ## License
 
