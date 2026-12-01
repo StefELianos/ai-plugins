@@ -87,6 +87,9 @@
             }
           ]
         }
+      },
+      "publication": {
+        "release_notes": "Initial release. Search and read the AppTweak API documentation, find the right endpoint with its parameters and credit cost, and run live API requests after signing in with your AppTweak account. Documentation tools are free; live requests need an AppTweak API plan and use your company's API credits."
       }
     }
   }
