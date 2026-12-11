@@ -31,7 +31,7 @@ Want to **build software** on the AppTweak API instead? Use the sibling plugin [
 | `plugin.json` | **Canonical.** Agent Plugins 1.0 manifest, including OpenAI presentation metadata (`extensions.com.openai`). |
 | `mcp.json` | **Canonical.** The MCP server definition. |
 | `skills/` | **Canonical.** Agent Skills shared by all clients. |
-| `.claude-plugin/plugin.json` | **Adapter** for Claude Code. It mirrors the canonical metadata and points to `./mcp.json`. |
+| `.claude-plugin/plugin.json` | **Adapter** for Claude Code. It mirrors the canonical metadata, points to `./mcp.json`, and sets the directory icon. |
 | `assets/` | Logo assets. |
 
 ## Logo assets
@@ -42,4 +42,6 @@ The logo above, in the assets folder, is the final logo and uses the standard Ap
 - `plugin.json` → `extensions.com.openai.interface.logo` and `composerIcon` (for OpenAI);
 - `.cursor-plugin/marketplace.json` → the plugin entry's `"logo"` field (for Cursor).
 
-To replace it, overwrite that file and keep its name. If you rename it, update both references and run `python3 scripts/validate.py`, which checks that referenced files exist.
+The Claude directory expects its icon in the `.claude-plugin` folder, so that folder holds an identical copy of the logo, named icon. `.claude-plugin/plugin.json` → `icon` points to it.
+
+To replace the logo, overwrite the file and its copy and keep their names. If you rename the logo, update both references above. Then run `python3 scripts/validate.py`, which checks that referenced files exist and that the copy matches.

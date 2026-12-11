@@ -47,6 +47,7 @@ SKILL_NAME_RE = re.compile(r"^(?!.*--)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$")
 # Metadata that the Claude adapter duplicates and must keep identical.
 CLAUDE_SYNCED_KEYS = ("name", "version", "description", "author", "homepage",
                       "repository", "license", "keywords")
+CLAUDE_ICON = "./.claude-plugin/icon.png"
 
 SECRET_PATTERNS = [
     (re.compile(r"(?i)\bbearer\s+[a-z0-9._~+/=-]{8,}"), "bearer token"),
@@ -199,6 +200,12 @@ def check_claude_adapter(plugin_dir: Path, canonical: dict, mcp_urls: dict[str, 
             error(path, f"{claude_key} differs from extensions.com.openai.interface.{openai_key}")
     if adapter.get("mcpServers") != "./mcp.json":
         error(path, "mcpServers must be './mcp.json' so Claude reuses the canonical MCP config")
+    # The Claude directory expects the listing icon at .claude-plugin/icon.png; it is a copy of the logo.
+    if adapter.get("icon") != CLAUDE_ICON:
+        error(path, f"icon must be {CLAUDE_ICON!r}, where the Claude directory expects it")
+    icon, logo = plugin_dir / CLAUDE_ICON, plugin_dir / "assets/logo.png"
+    if not icon.is_file() or not logo.is_file() or icon.read_bytes() != logo.read_bytes():
+        error(icon, "must exist and be a byte-identical copy of assets/logo.png")
 
     # Optional fallback file; Claude Code also auto-loads it.
     legacy = plugin_dir / ".mcp.json"
