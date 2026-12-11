@@ -183,6 +183,7 @@ Each plugin is defined **once**, in the [Agent Plugins 1.0](https://agent-plugin
 │   ├── mcp.json                         CANONICAL  the single remote MCP server
 │   ├── skills/<skill>/SKILL.md          CANONICAL  shared by every client
 │   ├── .claude-plugin/plugin.json       ADAPTER    Claude manifest; reuses ./mcp.json and ./skills
+│   ├── .claude-plugin/icon.png          ADAPTER    Claude directory icon; copy of assets/logo.png
 │   ├── assets/                                     logos (see the plugin README)
 │   └── README.md
 └── scripts/
@@ -194,7 +195,8 @@ Each plugin is defined **once**, in the [Agent Plugins 1.0](https://agent-plugin
 
 What an adapter may duplicate:
 - **Marketplace catalogs:** plugin name, source path, short description, and version (where the format has one).
-- **`.claude-plugin/plugin.json`:** name, displayName, version, description, author, homepage, repository, license, and keywords, plus `privacyPolicyUrl` and `termsOfServiceUrl`, which the Claude directory listing reads and which mirror `extensions.com.openai.interface.privacyPolicyURL` and `termsOfServiceURL`. It sets `"mcpServers": "./mcp.json"`, so there is no second MCP config.
+- **`.claude-plugin/plugin.json`:** name, displayName, version, description, author, homepage, repository, license, and keywords, plus `privacyPolicyUrl` and `termsOfServiceUrl`, which the Claude directory listing reads and which mirror `extensions.com.openai.interface.privacyPolicyURL` and `termsOfServiceURL`. It sets `"mcpServers": "./mcp.json"`, so there is no second MCP config. Its `icon` points to `.claude-plugin/icon.png`, where the Claude directory expects the listing icon.
+- **`.claude-plugin/icon.png`:** a byte-identical copy of `assets/logo.png`.
 - **Skills:** never duplicated.
 
 Files deliberately **not** included:
